@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pertunia Mhlanga | Assistant Video Editor</title>
+
+<!-- GOOGLE FONTS -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME ICONS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+:root{
+  --bg:#07070c;
+  --card:#0f0f17;
+  --pink:#ff4fa3;
+  --glow:0 0 25px rgba(255,79,163,0.75);
+  --text:#cfcfd6;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:var(--bg);
+  color:white;
+  font-family:'Montserrat',sans-serif;
+  overflow-x:hidden;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-thumb{background:var(--pink)}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  padding:20px 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:rgba(0,0,0,0.55);
+  backdrop-filter:blur(15px);
+  z-index:1000;
+}
+
+nav strong{
+  font-family:'Orbitron',sans-serif;
+  letter-spacing:2px;
+}
+
+nav a{
+  color:white;
+  margin-left:25px;
+  text-decoration:none;
+  transition:.4s;
+}
+
+nav a:hover{
+  color:var(--pink);
+  text-shadow:var(--glow);
+}
+
+/* HERO */
+.hero{
+  height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:120px 80px;
+}
+
+.hero h1{
+  font-size:3.5rem;
+  font-family:'Orbitron',sans-serif;
+}
+
+.hero span{color:var(--pink)}
+
+.hero p{
+  color:var(--text);
+  margin:25px 0;
+  max-width:520px;
+  line-height:1.7;
+}
+
+.hero-btn{
+  display:inline-block;
+  padding:14px 32px;
+  border:2px solid var(--pink);
+  border-radius:40px;
+  color:white;
+  text-decoration:none;
+  transition:.4s;
+}
+
+.hero-btn:hover{
+  background:var(--pink);
+  box-shadow:var(--glow);
+}
+
+.hero-img{
+  animation:float 5s ease-in-out infinite;
+}
+
+.hero-img img{
+  width:85%;
+  border-radius:25px;
+  box-shadow:0 40px 120px rgba(0,0,0,.8);
+}
+
+/* FLOAT ANIMATION */
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-25px)}
+}
+
+/* SECTION */
+section{
+  padding:110px 80px;
+}
+
+.section-title{
+  font-size:2.3rem;
+  margin-bottom:40px;
+  position:relative;
+}
+
+.section-title::after{
+  content:"";
+  width:70px;
+  height:4px;
+  background:var(--pink);
+  position:absolute;
+  bottom:-10px;
+  left:0;
+  box-shadow:var(--glow);
+}
+
+/* FADE ANIMATION */
+.reveal{
+  opacity:0;
+  transform:translateY(60px) scale(.95);
+  transition:1s ease;
+}
+
+.reveal.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+
+/* ABOUT */
+.about p{
+  max-width:850px;
+  color:var(--text);
+  line-height:1.8;
+}
+
+/* GRID */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:18px;
+  overflow:hidden;
+  transition:.5s;
+  position:relative;
+}
+
+.card:hover{
+  transform:translateY(-15px) scale(1.03);
+  box-shadow:var(--glow);
+}
+
+.card video,
+.card img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+}
+
+.card h4{
+  padding:18px;
+}
+
+/* WORKFLOW BOX */
+.workflow{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:25px;
+}
+
+.workflow div{
+  background:var(--card);
+  padding:22px;
+  border-radius:15px;
+  transition:.4s;
+}
+
+.workflow div:hover{
+  box-shadow:var(--glow);
+  transform:scale(1.05);
+}
+
+/* CONTACT */
+.contact p{
+  font-size:1.1rem;
+  margin:12px 0;
+}
+
+.contact a{
+  color:var(--pink);
+  text-decoration:none;
+}
+
+/* FOOTER */
+footer{
+  padding:50px;
+  text-align:center;
+  color:var(--text);
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;text-align:center}
+  nav{padding:18px 30px}
+  section{padding:90px 30px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <strong>PERTUNIA</strong>
+  <div>
+    <a href="#about">About</a>
+    <a href="#clips">Clips</a>
+    <a href="#process">Process</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="reveal">
+    <h1>Pertunia <span>Mhlanga</span></h1>
+    <p>
+      Assistant Video Editor | Short-Form & Digital Content<br>
+      South Africa • Open to Remote Work
+    </p>
+    <a class="hero-btn" href="#clips">View Work</a>
+  </div>
+
+  <div class="hero-img reveal">
+    <img src="2025mbali.jpg">
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="about reveal">
+  <h2 class="section-title">About Me</h2>
+  <p>
+    Detail-oriented and creative Assistant Video Editor with 
+    hands-on experience editingshort-form content, AI storytelling videos, 
+    and digital media projects.Strong eye for pacing, emotional storytelling, 
+    and clean visuals.
+    I am a <strong>fast learner</strong>, highly adaptable, and always
+     willing to learn new tools and techniques every day to improve my editing workflow.
+  </p>
+</section>
+
+<!-- SHORT CLIPS -->
+<section id="clips" class="reveal">
+  <h2 class="section-title">Short-Form Clips</h2>
+
+  <div class="grid">
+    <div class="card">
+      <video src="aistorytelling.mp4" controls></video>
+      <h4>AI Storytelling Short</h4>
+    </div>
+
+    <div class="card">
+      <video src="vlog1.mp4" controls></video>
+      <h4>YouTube Shorts Edit</h4>
+    </div>
+
+    <div class="card">
+      <video src="vlog2.mp4" controls></video>
+      <h4>TikTok / Reel Edit</h4>
+    </div>
+  </div>
+</section>
+
+<!-- AI PROCESS -->
+<section id="process" class="reveal">
+  <h2 class="section-title">AI Storytelling Workflow</h2>
+
+  <p style="max-width:850px;color:var(--text);margin-bottom:40px;">
+    These videos were created using a structured AI-assisted 
+    workflow that blends creative scripting,
+    consistent character design, and professional editing techniques.
+  </p>
+
+  <div class="workflow">
+    <div>🧠 ChatGPT – Scriptwriting & story structure</div>
+    <div>🎨 Image FX – Character generation</div>
+    <div>🔁 Gemini – Character consistency</div>
+    <div>🎞 Meta AI – Image to 5s video clips</div>
+    <div>✂ CapCut – Clip assembly & transitions</div>
+    <div>🔊 Sound effects & voice-overs</div>
+    <div>🟢 Green screen (used where necessary)</div>
+  </div>
+</section>
+
+<!-- FULL VIDEOS -->
+<section class="reveal">
+  <h2 class="section-title">Full Videos</h2>
+
+  <div class="grid">
+    <div class="card">
+      <video src="AI.mp4" controls></video>
+      <h4>Full AI Storytelling Video</h4>
+    </div>
+
+    <div class="card">
+      <video src="vlog3.mp4" controls></video>
+      <h4>Vlog Edit</h4>
+    </div>
+  </div>
+</section>
+
+<!-- CAPCUT SCREENSHOTS -->
+<section class="reveal">
+  <h2 class="section-title">CapCut Editing Screenshots</h2>
+
+  <div class="grid">
+    <div class="card">
+      <a href="112.jpeg" target="_blank">
+        <img src="cupcut3.jpeg" alt="Timeline Assembly">
+      </a>
+      <h4>Timeline Assembly</h4>
+    </div>
+
+    <div class="card">
+      <a href="cupcut1.jpeg" target="_blank">
+        <img src="cupcut1.jpeg" alt="Sound & Voice-over Layers">
+      </a>
+      <h4>Sound & Voice-over Layers</h4>
+    </div>
+
+    <div class="card">
+      <a href="cupcut3.jpeg" target="_blank">
+        <img src="cupcut3.jpeg" alt="Final Review & Export">
+      </a>
+      <h4>Final Review & Export</h4>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact reveal">
+  <h2 class="section-title">Contact</h2>
+  <p><i class="fa-solid fa-envelope"></i> 
+    <a href="mailto:pertuniaivy@gmail.com">pertuniaivy@gmail.com</a></p>
+  <p><i class="fa-solid fa-phone"></i> 067 744 3269</p>
+  <p><i class="fa-brands fa-linkedin"></i> 
+    <a href="https://linkedin.com/in/pertunia-mhlanga-93a522311" target="_blank">
+      LinkedIn Profile
+    </a>
+  </p>
+</section>
+
+<footer>
+  © 2026 Pertunia Mhlanga • Assistant Video Editor
+</footer>
+
+<script>
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){e.target.classList.add('show')}
+  })
+},{threshold:.2});
+reveals.forEach(r=>obs.observe(r));
+</script>
+
+</body>
+</html>
